@@ -1,0 +1,7 @@
+[build]
+  publish = "stitch_stockmanager_pro_cat_logo"
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200

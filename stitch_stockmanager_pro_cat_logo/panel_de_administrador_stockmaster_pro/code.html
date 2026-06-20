@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StockMaster Pro - Panel Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#004ac6",
+                        "on-secondary-fixed": "#0b1c30",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "tertiary": "#943700",
+                        "on-primary-container": "#eeefff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#434655",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#54647a",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#bc4800",
+                        "on-tertiary-container": "#ffede6",
+                        "outline": "#737686",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "secondary": "#505f76",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "xs": "8px",
+                        "lg": "32px",
+                        "xl": "48px",
+                        "container-max": "1280px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        .ambient-shadow { box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- NavigationDrawer (Left) -->
+<nav class="fixed left-0 top-0 bottom-0 z-40 hidden md:flex flex-col h-full w-72 bg-surface shadow-md border-r border-outline-variant">
+<div class="p-lg flex items-center gap-sm">
+<img alt="Admin Logo" class="w-10 h-10 rounded-full bg-surface-container" src="data:image/png;base64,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"/>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Admin Panel</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gestión de Stock</p>
+</div>
+</div>
+<ul class="flex-1 mt-md">
+<li class="mb-xs">
+<a class="flex items-center gap-sm bg-secondary-container text-on-secondary-container rounded-full px-4 py-3 mx-2 font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="dashboard">dashboard</span>
+                    Panel Control
+                </a>
+</li>
+<li class="mb-xs">
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 font-label-md text-label-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                    Inventario
+                </a>
+</li>
+<li class="mb-xs">
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 font-label-md text-label-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+                    Categorías
+                </a>
+</li>
+<li class="mb-xs">
+<a class="flex items-center gap-sm text-on-surface-variant hover:bg-surface-container-high rounded-full px-4 py-3 mx-2 font-label-md text-label-md hover:bg-surface-container-highest transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Reportes
+                </a>
+</li>
+</ul>
+<div class="p-lg border-t border-outline-variant">
+<button id="logoutBtn" class="w-full flex items-center justify-center gap-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest p-sm rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Cerrar Sesión
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-72 h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low docked full-width top-0 shadow-sm flex justify-between items-center w-full px-lg py-sm z-30">
+<div class="flex items-center gap-sm md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">StockMaster Pro</h1>
+</div>
+<h1 class="hidden md:block font-headline-lg text-headline-lg font-bold text-primary">StockMaster Pro</h1>
+<div class="flex items-center gap-md">
+<a id="viewCatalogBtn" href="../cat_logo_p_blico_stockmaster_pro/code.html" class="hidden md:flex items-center gap-xs font-label-md text-label-md text-primary bg-surface border border-outline-variant px-sm py-xs rounded-lg hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                    Ver catálogo
+                </a>
+<div class="flex items-center gap-xs cursor-pointer hover:bg-surface-container-highest p-xs rounded-lg transition-colors">
+<img class="w-8 h-8 rounded-full bg-outline-variant object-cover" data-alt="A small circular avatar placeholder image showing a generic user silhouette in a professional blue color palette against a light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVJnAOsXEmLk9oCeilEoUyb4PF7R3Kela7CrGyL-PVMatJPVILpMMuhzT_ZuGlyloNdIH-iJsJo-m8yqos5KtbBG1Fomx3UcFfL335Zg7EkZzcvUbl883ASv474G03fZYo5wLJ0H0Xgxrrolo-xQg1He-3IoI-ZGbv-fL6aIIOV0h9AI7ifGGdjjA0wr-5nhRQGVDK1a63vRmtFhGRIOwoXd69lOOCUiB8HhMtyTB4P0ehh3cuI7tX_-7P3_TezjwcyjekUeMHhnE"/>
+<span class="font-label-md text-label-md text-on-surface-variant hidden md:block">Admin</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-sm md:p-lg bg-background">
+<div class="max-w-container-max mx-auto space-y-lg">
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm md:gap-md">
+<!-- Total Products -->
+<div class="bg-surface rounded-xl p-md ambient-shadow border border-outline-variant flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Productos</span>
+<div class="p-xs bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+<span class="font-headline-xl text-headline-xl text-on-surface mt-auto">1,248</span>
+<span class="font-body-sm text-body-sm text-primary flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+                            +12% este mes
+                        </span>
+</div>
+<!-- Active -->
+<div class="bg-surface rounded-xl p-md ambient-shadow border border-outline-variant flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Activos</span>
+<div class="p-xs bg-secondary-fixed rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<span class="font-headline-xl text-headline-xl text-on-surface mt-auto">1,102</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-xs">En catálogo público</span>
+</div>
+<!-- Critical Stock -->
+<div class="bg-error-container rounded-xl p-md ambient-shadow border border-error/20 flex flex-col relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[100px] text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex justify-between items-start mb-sm relative z-10">
+<span class="font-label-md text-label-md text-on-error-container">Stock Crítico</span>
+<div class="p-xs bg-error text-on-error rounded-lg">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+<span class="font-headline-xl text-headline-xl text-on-error-container mt-auto relative z-10">24</span>
+<span class="font-body-sm text-body-sm text-error mt-xs relative z-10 font-bold">Requieren atención</span>
+</div>
+<!-- Categories -->
+<div class="bg-surface rounded-xl p-md ambient-shadow border border-outline-variant flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Categorías</span>
+<div class="p-xs bg-surface-container-highest rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+</div>
+</div>
+<span class="font-headline-xl text-headline-xl text-on-surface mt-auto">18</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-xs">En 3 departamentos</span>
+</div>
+</section>
+<!-- Low Stock Alerts -->
+<section class="bg-surface-container-low border-l-4 border-[#eab308] rounded-r-lg p-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md ambient-shadow">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[#eab308] mt-1" data-icon="info">info</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Alertas de Stock Bajo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hay 5 productos populares que alcanzarán su umbral mínimo esta semana.</p>
+</div>
+</div>
+<button class="bg-surface border border-outline-variant text-on-surface font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-highest transition-colors whitespace-nowrap">
+                        Revisar y Actualizar
+                    </button>
+</section>
+<!-- Actions & Table -->
+<section class="bg-surface rounded-xl ambient-shadow border border-outline-variant overflow-hidden">
+<!-- Toolbar -->
+<div class="p-md border-b border-outline-variant flex flex-col lg:flex-row justify-between items-start lg:items-center gap-md">
+<div class="flex items-center gap-sm w-full lg:w-auto">
+<div class="relative w-full lg:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary font-body-sm text-body-sm bg-surface" placeholder="Buscar por Nombre, SKU..." type="text"/>
+</div>
+<button class="p-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-highest hidden sm:block">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<button id="addProductBtn" class="bg-primary-container text-on-primary w-full lg:w-auto px-4 py-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-xs hover:bg-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                            Agregar Producto
+                        </button>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<th class="p-3 w-16">Img</th>
+<th class="p-3">Nombre</th>
+<th class="p-3">SKU</th>
+<th class="p-3 text-right">Precio</th>
+<th class="p-3 text-right">Stock</th>
+<th class="p-3 text-center">Estado</th>
+<th class="p-3 w-16 text-center">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface" id="inventoryTableBody">
+<!-- JS Populated -->
+<tr class="border-b border-surface-container-highest hover:bg-surface-container-lowest transition-colors">
+<td class="p-3"><div class="w-10 h-10 bg-surface-container rounded-md"></div></td>
+<td class="p-3 font-label-md">Cargando...</td>
+<td class="p-3 text-on-surface-variant">...</td>
+<td class="p-3 text-right">...</td>
+<td class="p-3 text-right">...</td>
+<td class="p-3 text-center">...</td>
+<td class="p-3 text-center">...</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 border-t border-outline-variant bg-surface-container-lowest flex justify-between items-center text-body-sm text-on-surface-variant">
+<span id="countDisplay">Cargando...</span>
+<div class="flex gap-2">
+<button class="p-1 disabled:opacity-50"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Reports Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<div class="lg:col-span-2 bg-surface rounded-xl ambient-shadow border border-outline-variant p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Movimientos Recientes</h3>
+<!-- Abstract Chart Representation using CSS -->
+<div class="h-48 w-full flex items-end gap-2 px-sm border-b border-l border-outline-variant pb-2 pl-2 relative">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 40%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 60%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 30%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 80%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 50%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 90%;"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 70%;"></div>
+</div>
+<div class="flex justify-between mt-xs font-label-sm text-label-sm text-on-surface-variant px-sm">
+<span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+</div>
+</div>
+<div class="bg-surface rounded-xl ambient-shadow border border-outline-variant p-md flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Exportar Datos</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="download">download</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-1">Genera reportes detallados del inventario actual, movimientos históricos o proyecciones de stock.</p>
+<button class="w-full bg-surface border border-outline-variant text-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-fixed transition-colors flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined" data-icon="csv">description</span>
+                            Exportar CSV
+                        </button>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="mt-xl w-full py-md px-lg flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto border-t border-outline-variant bg-surface-container-highest text-on-surface-variant">
+<div class="font-label-md text-label-md font-bold text-primary mb-sm md:mb-0">
+                    StockMaster Pro
+                </div>
+<div class="font-body-sm text-body-sm text-center mb-sm md:mb-0">
+                    © 2024 StockMaster Pro. Todos los derechos reservados. — Sistema de gestión — Demo v1.0
+                </div>
+<div class="flex gap-md font-label-sm text-label-sm">
+<a class="hover:text-primary transition-colors cursor-pointer text-on-surface-variant" href="#">Privacidad</a>
+<a class="hover:text-primary transition-colors cursor-pointer text-on-surface-variant" href="#">Términos</a>
+<a class="hover:text-primary transition-colors cursor-pointer text-on-surface-variant" href="#">Soporte</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Right Side Modal (Slide-over) - Hidden by default -->
+<div class="fixed inset-0 z-50 hidden" id="productModal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-on-surface/50 backdrop-blur-sm" onclick="document.getElementById('productModal').classList.add('hidden')"></div>
+<!-- Panel -->
+<div class="absolute right-0 top-0 bottom-0 w-full md:w-[480px] bg-surface shadow-xl flex flex-col border-l border-outline-variant transform transition-transform">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h2 id="modalHeading" class="font-headline-lg text-headline-lg text-on-surface">Agregar Producto</h2>
+<button id="closeModalBtn" class="p-2 text-on-surface-variant hover:bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md bg-background">
+<!-- Image Upload Area -->
+<div class="w-full h-40 border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center bg-surface cursor-pointer hover:bg-surface-container-lowest hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl mb-2" data-icon="add_photo_alternate">add_photo_alternate</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Arrastra o haz clic para subir imagen</span>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Nombre del Producto *</label>
+<input id="fieldName" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Ej. Laptop Pro X" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">SKU *</label>
+<input id="fieldSku" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary" placeholder="PRD-001" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Precio ($) *</label>
+<input id="fieldPrice" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary text-right" placeholder="0.00" type="number" step="0.01"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Stock *</label>
+<input id="fieldStock" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary text-right" placeholder="0" type="number"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Umbral Crítico</label>
+<input id="fieldThreshold" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary text-right" placeholder="10" type="number"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Categoría</label>
+<select id="fieldCategory" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary">
+<option value="electronics">Electrónica</option>
+<option value="tools">Herramientas</option>
+<option value="office">Oficina</option>
+<option value="other">Otro</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Descripción</label>
+<textarea id="fieldDescription" rows="3" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary resize-none" placeholder="Descripción del producto..."></textarea>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">URL de Imagen</label>
+<input id="fieldImage" class="w-full border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:ring-2 focus:ring-primary focus:border-primary" placeholder="https://..." type="url"/>
+</div>
+</div>
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest flex justify-end gap-sm">
+<button id="cancelModalBtn" class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest">Cancelar</button>
+<button id="saveProductBtn" class="px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors shadow-sm">Guardar Producto</button>
+</div>
+</div>
+</div>
+<script>
+    // === AUTH CHECK ===
+    if (!sessionStorage.getItem('smLoggedIn')) {
+        window.location.href = '../login_stockmaster_pro/code.html';
+    }
+
+    const STORAGE_KEY = 'stockMasterProducts';
+
+    const demoProducts = [
+        { id: 1,  name: 'Monitor UltraWide 34"',       sku: 'DIS-034', price: 450.00,  stock: 45,  threshold: 10, active: true,  category: 'electronics', description: 'Monitor de 34" UltraWide con resolución 3440x1440 y tecnología IPS.', image: 'https://picsum.photos/seed/monitor1/400/400' },
+        { id: 2,  name: 'Teclado Mecánico Pro',         sku: 'KEY-001', price: 120.00,  stock: 5,   threshold: 15, active: true,  category: 'electronics', description: 'Teclado mecánico con switches Cherry MX Red y retroiluminación RGB.',   image: 'https://picsum.photos/seed/keyboard1/400/400' },
+        { id: 3,  name: 'Mouse Inalámbrico',            sku: 'MOU-002', price: 45.00,   stock: 120, threshold: 20, active: true,  category: 'electronics', description: 'Mouse inalámbrico ergonómico con autonomía de 12 meses.',              image: 'https://picsum.photos/seed/mouse1/400/400' },
+        { id: 4,  name: 'Laptop Workstation 15"',       sku: 'LAP-015', price: 1250.00, stock: 8,   threshold: 5,  active: true,  category: 'electronics', description: 'Laptop de alto rendimiento con Intel Core i7 y GPU NVIDIA RTX.',      image: 'https://picsum.photos/seed/laptop1/400/400' },
+        { id: 5,  name: 'Silla Ergonómica Mesh',        sku: 'FUR-001', price: 299.00,  stock: 2,   threshold: 5,  active: true,  category: 'office',      description: 'Silla ergonómica con respaldo de malla y soporte lumbar ajustable.', image: 'https://picsum.photos/seed/chair1/400/400' },
+        { id: 6,  name: 'Docking Station USB-C',        sku: 'ACC-005', price: 89.00,   stock: 65,  threshold: 10, active: false, category: 'electronics', description: 'Hub USB-C con HDMI 4K, USB 3.0 ×3, SD card y carga rápida 100W.',   image: 'https://picsum.photos/seed/dock1/400/400' },
+        { id: 7,  name: 'Webcam 4K Pro',                sku: 'CAM-001', price: 150.00,  stock: 30,  threshold: 10, active: true,  category: 'electronics', description: 'Webcam profesional 4K/30fps con micrófono stereo y corrección de luz.', image: 'https://picsum.photos/seed/webcam1/400/400' },
+        { id: 8,  name: 'Auriculares Noise Cancelling', sku: 'AUD-001', price: 199.00,  stock: 12,  threshold: 15, active: true,  category: 'electronics', description: 'Auriculares over-ear con cancelación activa de ruido y 30h de autonomía.', image: 'https://picsum.photos/seed/headphones1/400/400' },
+        { id: 9,  name: 'Disco Duro Externo 2TB',       sku: 'STO-002', price: 85.00,   stock: 200, threshold: 50, active: true,  category: 'electronics', description: 'Disco duro externo 2TB USB 3.0, compatible con PC y Mac.',           image: 'https://picsum.photos/seed/hdd1/400/400' },
+        { id: 10, name: 'Router WiFi 6 Mesh',           sku: 'NET-001', price: 180.00,  stock: 40,  threshold: 10, active: true,  category: 'electronics', description: 'Router WiFi 6 mesh con cobertura hasta 200m² y 3.0 Gbps.',          image: 'https://picsum.photos/seed/router1/400/400' },
+        { id: 11, name: 'Brazo Monitor Doble',          sku: 'ACC-008', price: 75.00,   stock: 25,  threshold: 10, active: true,  category: 'office',      description: 'Soporte de escritorio para 2 monitores de hasta 27" con ajuste completo.', image: 'https://picsum.photos/seed/monitorarm/400/400' },
+        { id: 12, name: 'Hub USB 3.0 7 Puertos',        sku: 'ACC-009', price: 35.00,   stock: 150, threshold: 30, active: true,  category: 'electronics', description: 'Hub USB 3.0 de 7 puertos con alimentación externa a 5 Gbps.',       image: 'https://picsum.photos/seed/hub1/400/400' }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!products) {
+        products = demoProducts;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    let editingId = null;
+    let searchQuery = '';
+
+    // === RENDER TABLE ===
+    function renderTable() {
+        const tbody = document.getElementById('inventoryTableBody');
+        tbody.innerHTML = '';
+
+        const filtered = searchQuery
+            ? products.filter(p => p.name.toLowerCase().includes(searchQuery) || p.sku.toLowerCase().includes(searchQuery))
+            : products;
+
+        filtered.forEach(p => {
+            const isLow = p.stock <= p.threshold;
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-surface-container-highest hover:bg-surface-container-lowest transition-colors';
+            tr.innerHTML = `
+                <td class="p-3">
+                    <div class="w-10 h-10 bg-surface-container rounded-md overflow-hidden border border-outline-variant">
+                        ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">` : '<div class="w-full h-full bg-surface-container-high"></div>'}
+                    </div>
+                </td>
+                <td class="p-3 font-label-md text-on-surface">${p.name}</td>
+                <td class="p-3 text-on-surface-variant font-mono text-xs">${p.sku}</td>
+                <td class="p-3 text-right text-on-surface">$${p.price.toFixed(2)}</td>
+                <td class="p-3 text-right">
+                    <span class="${isLow ? 'text-error font-bold bg-error-container px-2 py-1 rounded' : 'text-on-surface'}">${p.stock}</span>
+                </td>
+                <td class="p-3 text-center">
+                    <label class="relative inline-flex items-center cursor-pointer gap-2">
+                        <input type="checkbox" class="sr-only peer" ${p.active ? 'checked' : ''} onchange="toggleActive(${p.id}, this.checked)">
+                        <div class="w-9 h-5 bg-surface-container-high rounded-full peer peer-checked:bg-primary-fixed after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 relative"></div>
+                    </label>
+                </td>
+                <td class="p-3 text-center">
+                    <button class="p-1 text-on-surface-variant hover:text-primary transition-colors" onclick="openEditModal(${p.id})">
+                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('countDisplay').textContent =
+            `Mostrando ${filtered.length} de ${products.length} productos`;
+    }
+
+    function saveToStorage() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    function toggleActive(id, value) {
+        const p = products.find(p => p.id === id);
+        if (p) { p.active = value; saveToStorage(); }
+    }
+
+    // === MODAL ===
+    function openModal() { document.getElementById('productModal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('productModal').classList.add('hidden'); }
+
+    function openAddModal() {
+        editingId = null;
+        document.getElementById('modalHeading').textContent = 'Agregar Producto';
+        ['fieldName','fieldSku','fieldDescription','fieldImage'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('fieldPrice').value = '';
+        document.getElementById('fieldStock').value = '';
+        document.getElementById('fieldThreshold').value = '10';
+        document.getElementById('fieldCategory').value = 'electronics';
+        openModal();
+    }
+
+    function openEditModal(id) {
+        const p = products.find(p => p.id === id);
+        if (!p) return;
+        editingId = id;
+        document.getElementById('modalHeading').textContent = 'Editar Producto';
+        document.getElementById('fieldName').value = p.name;
+        document.getElementById('fieldSku').value = p.sku;
+        document.getElementById('fieldPrice').value = p.price;
+        document.getElementById('fieldStock').value = p.stock;
+        document.getElementById('fieldThreshold').value = p.threshold;
+        document.getElementById('fieldCategory').value = p.category || 'electronics';
+        document.getElementById('fieldDescription').value = p.description || '';
+        document.getElementById('fieldImage').value = p.image || '';
+        openModal();
+    }
+
+    function saveProduct() {
+        const name = document.getElementById('fieldName').value.trim();
+        const sku = document.getElementById('fieldSku').value.trim();
+        const price = parseFloat(document.getElementById('fieldPrice').value);
+        const stock = parseInt(document.getElementById('fieldStock').value);
+        const threshold = parseInt(document.getElementById('fieldThreshold').value) || 10;
+        const category = document.getElementById('fieldCategory').value;
+        const description = document.getElementById('fieldDescription').value.trim();
+        const image = document.getElementById('fieldImage').value.trim();
+
+        if (!name || !sku || isNaN(price) || isNaN(stock)) {
+            alert('Nombre, SKU, Precio y Stock son obligatorios.');
+            return;
+        }
+
+        if (editingId !== null) {
+            const idx = products.findIndex(p => p.id === editingId);
+            if (idx !== -1) products[idx] = { ...products[idx], name, sku, price, stock, threshold, category, description, image };
+        } else {
+            const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            products.push({ id: newId, name, sku, price, stock, threshold, active: true, category, description, image });
+        }
+
+        saveToStorage();
+        closeModal();
+        renderTable();
+    }
+
+    // === EVENTS ===
+    document.getElementById('addProductBtn').addEventListener('click', openAddModal);
+    document.getElementById('saveProductBtn').addEventListener('click', saveProduct);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        sessionStorage.removeItem('smLoggedIn');
+        window.location.href = '../login_stockmaster_pro/code.html';
+    });
+
+    document.querySelector('input[placeholder="Buscar por Nombre, SKU..."]').addEventListener('input', e => {
+        searchQuery = e.target.value.toLowerCase();
+        renderTable();
+    });
+
+    // Close modal clicking backdrop
+    document.getElementById('productModal').addEventListener('click', e => {
+        if (e.target === document.getElementById('productModal')) closeModal();
+    });
+
+    renderTable();
+</script>
+</body></html>

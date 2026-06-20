@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catálogo Público - StockMaster</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#004ac6",
+                    "on-secondary-fixed": "#0b1c30",
+                    "inverse-primary": "#b4c5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "tertiary": "#943700",
+                    "on-primary-container": "#eeefff",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed": "#d3e4fe",
+                    "secondary-container": "#d0e1fb",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "error": "#ba1a1a",
+                    "on-background": "#191c1e",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "on-error-container": "#93000a",
+                    "surface": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "on-surface-variant": "#434655",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-container": "#54647a",
+                    "surface-tint": "#0053db",
+                    "tertiary-container": "#bc4800",
+                    "on-tertiary-container": "#ffede6",
+                    "outline": "#737686",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary": "#505f76",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#e6e8ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "xs": "8px",
+                    "lg": "32px",
+                    "xl": "48px",
+                    "container-max": "1280px",
+                    "sm": "16px",
+                    "base": "4px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        /* Modal transitions */
+        .modal-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: translateY(20px) scale(0.95);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low dark:bg-surface-dim shadow-sm dark:shadow-none docked full-width top-0 sticky z-30">
+<div class="flex justify-between items-center w-full px-lg max-w-container-max mx-auto h-[72px]">
+<!-- Leading: Logo & Brand -->
+<div class="flex items-center gap-sm">
+<img alt="StockMaster Pro Logo" class="h-10 w-10 object-contain rounded-md bg-white p-1 shadow-sm" src="data:image/png;base64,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"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed hidden sm:block">StockMaster Pro</span>
+</div>
+<!-- Center: Search -->
+<div class="flex-1 max-w-xl mx-md hidden md:flex items-center bg-surface rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-fixed transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-on-surface-variant" id="searchInput" placeholder="Buscar productos..." type="text"/>
+</div>
+<!-- Trailing: Actions -->
+<div class="flex items-center gap-sm">
+<!-- Mobile Search Toggle -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-on-surface-variant rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">search</span>
+</button>
+<a class="p-2 text-primary hover:bg-primary-fixed-dim rounded-full transition-colors active:scale-95 duration-150 flex items-center justify-center" href="#">
+<svg class="lucide lucide-message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+</a>
+<a class="hidden sm:flex items-center gap-2 bg-white border border-[#e2e8f0] text-[#2563eb] px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors active:scale-95 duration-150" href="../panel_de_administrador_stockmaster_pro/code.html">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+                    Admin
+                </a>
+</div>
+</div>
+<!-- Mobile Search Bar (Expandable) -->
+<div class="hidden w-full px-md pb-sm bg-surface-container-low border-t border-outline-variant" id="mobileSearchContainer">
+<div class="flex items-center bg-surface rounded-full px-4 py-2 border border-outline-variant focus-within:border-primary">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md text-on-surface" id="mobileSearchInput" placeholder="Buscar productos..." type="text"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center w-full max-w-container-max mx-auto px-sm md:px-lg py-lg gap-xl">
+<!-- Welcome Banner -->
+<section class="w-full rounded-2xl bg-secondary-fixed/30 border border-secondary-fixed-dim/50 p-xl flex flex-col items-center justify-center text-center relative overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-fixed/20 to-transparent pointer-events-none"></div>
+<h1 class="font-headline-xl text-headline-xl text-on-secondary-fixed mb-sm relative z-10">Encontrá lo que necesitás</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl relative z-10">Explorá nuestro catálogo completo con stock actualizado en tiempo real. Consultá disponibilidad y realizá pedidos directamente por WhatsApp.</p>
+</section>
+<!-- Filters & Sorting -->
+<section class="w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<!-- Chips -->
+<div class="flex-1 w-full overflow-x-auto no-scrollbar pb-2 md:pb-0">
+<div class="flex gap-xs" id="categoryChips">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-primary-container text-white whitespace-nowrap transition-colors active-chip" data-category="all">Todos</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container-highest whitespace-nowrap transition-colors" data-category="electronics">Electrónica</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container-highest whitespace-nowrap transition-colors" data-category="tools">Herramientas</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container-highest whitespace-nowrap transition-colors" data-category="office">Oficina</button>
+</div>
+</div>
+<!-- Sorting -->
+<div class="flex items-center gap-2 min-w-[200px]">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">sort</span>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed" id="sortSelect">
+<option value="name_asc">Nombre (A-Z)</option>
+<option value="name_desc">Nombre (Z-A)</option>
+<option value="price_asc">Precio: Menor a Mayor</option>
+<option value="price_desc">Precio: Mayor a Menor</option>
+</select>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="w-full">
+<div class="bento-grid" id="productGrid">
+<!-- Cards will be rendered here via JS -->
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex flex-col items-center justify-center py-xl text-center" id="emptyState">
+<div class="w-48 h-48 mb-lg bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[80px] text-outline-variant" style="font-variation-settings: 'FILL' 0;">search_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">No se encontraron productos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Intentá ajustar los filtros o buscá con otras palabras.</p>
+<button class="mt-md px-6 py-2 bg-white border border-[#e2e8f0] text-[#2563eb] rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors" id="clearFiltersBtn">Limpiar Filtros</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+<div class="w-full py-md px-lg flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-label-md text-label-md font-bold text-primary">StockMaster Pro</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-on-surface mt-1">© 2024 StockMaster Pro. Todos los derechos reservados.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer" href="#">Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer" href="#">Términos</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer" href="#">Soporte</a>
+</div>
+</div>
+</footer>
+<!-- Product Detail Modal -->
+<div class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-background/40 backdrop-blur-sm" id="productModal">
+<div class="modal-content bg-surface w-full max-w-3xl rounded-2xl shadow-lg border border-outline-variant overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
+<!-- Image Area -->
+<div class="w-full md:w-1/2 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant p-lg flex items-center justify-center relative">
+<button class="absolute top-4 right-4 md:hidden p-2 bg-surface/80 backdrop-blur rounded-full text-on-surface hover:bg-surface-container-highest transition-colors z-10" id="closeModalBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<img class="w-full h-auto object-cover rounded-lg shadow-sm" data-alt="A clean, highly detailed macro photograph of a professional industrial tool or electronic device on a bright minimalist white studio background. The lighting is soft and diffuse, creating subtle shadows that emphasize the product's texture and build quality. Corporate modern aesthetic, sharp focus." id="modalImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDSxyjg_ndfSb7xkFghLIIbkr80GuEA9pLAY6HGqX9-iLViruhRLTBzCA2SkbfJ_rMLW7m79YBJhha4y57XtYWGKOvKohX4Kg1-sgCzpxnA4phHfizwtr1bbxifXEzvppmSWfd7JrEbAibjb-BZx3cThoWX77a9mS8BWWgmjKfbFrmd8XcXGOUrBBbc25OpFNBW_gcXQJ-EM7q863eIYnP9pM2MgUO-HGEerPEPd7ImZPTsmMki4q1lueoYFFsljQCXOANG8VJ7k4" style="max-height: 400px;"/>
+</div>
+<!-- Content Area -->
+<div class="w-full md:w-1/2 p-lg flex flex-col overflow-y-auto">
+<div class="flex justify-between items-start mb-2 hidden md:flex">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" id="modalCategory">Categoría</span>
+<button class="p-1 text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-colors" id="closeModalDesktopBtn">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 md:hidden" id="modalCategoryMobile">Categoría</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-xs" id="modalTitle">Nombre del Producto</h2>
+<div class="flex items-center gap-sm mb-lg">
+<span class="font-headline-lg text-headline-lg font-bold text-primary" id="modalPrice">$0.00</span>
+<div class="" id="modalStockBadge"></div>
+</div>
+<div class="mb-xl flex-1">
+<h3 class="font-label-md text-label-md text-on-surface mb-2">Descripción</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="modalDesc">Descripción detallada del producto. Incluye características técnicas, dimensiones y cualquier otro dato relevante para el comprador.</p>
+</div>
+<div class="mt-auto pt-lg border-t border-outline-variant flex flex-col gap-sm">
+<div class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Código SKU</span>
+<span class="font-label-md text-label-md text-on-surface font-mono" id="modalSku">SKU-0000</span>
+</div>
+<a class="w-full py-3 px-4 bg-[#2563eb] hover:bg-[#1d4ed8] text-white rounded-lg font-label-md text-label-md text-center transition-colors flex items-center justify-center gap-2 shadow-sm" href="#" id="modalWhatsappBtn" target="_blank">
+<svg class="lucide lucide-message-circle" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+                        Consultar por WhatsApp
+                    </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Initialization Script -->
+<script>
+    const STORAGE_KEY = 'stockMasterProducts';
+
+    // Load products from shared storage (set by admin panel)
+    function loadProducts() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        return JSON.parse(raw).filter(p => p.active);
+    }
+
+    const getStatus = (p) => {
+        if (p.stock === 0) return 'out';
+        if (p.stock <= (p.threshold || 10)) return 'low';
+        return 'available';
+    };
+
+    let products = loadProducts();
+
+    const grid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const categoryChips = document.getElementById('categoryChips').querySelectorAll('button');
+    const clearBtn = document.getElementById('clearFiltersBtn');
+    const modal = document.getElementById('productModal');
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let currentSort = 'name_asc';
+
+    const formatPrice = (price) =>
+        new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(price);
+
+    const getCategoryLabel = (cat) =>
+        ({ tools: 'Herramientas', electronics: 'Electrónica', office: 'Oficina' }[cat] || cat);
+
+    const getBadgeHTML = (status) => {
+        if (status === 'out') return `<span class="px-2 py-1 bg-error-container text-on-error-container rounded-md font-label-sm text-label-sm border border-error/20 whitespace-nowrap">Sin stock</span>`;
+        if (status === 'low') return `<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-md font-label-sm text-label-sm border border-tertiary/20 whitespace-nowrap">Últimas unidades</span>`;
+        return `<span class="px-2 py-1 bg-[#dcfce7] text-[#166534] rounded-md font-label-sm text-label-sm border border-[#22c55e]/20 whitespace-nowrap">Disponible</span>`;
+    };
+
+    const getFallbackImage = (category) => {
+        const seeds = { electronics: 'tech1', tools: 'tool1', office: 'office1' };
+        return `https://picsum.photos/seed/${seeds[category] || 'product'}/400/400`;
+    };
+
+    const renderGrid = () => {
+        let filtered = products.filter(p => {
+            const status = getStatus(p);
+            const matchCat = currentFilter === 'all' || p.category === currentFilter;
+            const term = currentSearch.toLowerCase();
+            const matchSearch = !term || p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term);
+            return matchCat && matchSearch;
+        });
+
+        filtered.sort((a, b) => {
+            if (currentSort === 'name_asc') return a.name.localeCompare(b.name);
+            if (currentSort === 'name_desc') return b.name.localeCompare(a.name);
+            if (currentSort === 'price_asc') return a.price - b.price;
+            if (currentSort === 'price_desc') return b.price - a.price;
+            return 0;
+        });
+
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+            grid.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+        } else {
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            filtered.forEach(p => {
+                const status = getStatus(p);
+                const imgSrc = p.image || getFallbackImage(p.category);
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col cursor-pointer';
+                card.innerHTML = `
+                    <div class="h-48 w-full bg-surface-container-lowest border-b border-outline-variant relative overflow-hidden">
+                        <img src="${imgSrc}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+                        <div class="absolute top-2 right-2">${getBadgeHTML(status)}</div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wide">${getCategoryLabel(p.category)}</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2 line-clamp-2">${p.name}</h3>
+                        <div class="mt-auto pt-4">
+                            <span class="font-headline-lg text-headline-lg font-bold text-primary">${formatPrice(p.price)}</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openProductModal(p));
+                grid.appendChild(card);
+            });
+        }
+    };
+
+    const openProductModal = (p) => {
+        const status = getStatus(p);
+        const imgSrc = p.image || getFallbackImage(p.category);
+        document.getElementById('modalImage').src = imgSrc;
+        document.getElementById('modalTitle').textContent = p.name;
+        document.getElementById('modalCategory').textContent = getCategoryLabel(p.category);
+        document.getElementById('modalCategoryMobile').textContent = getCategoryLabel(p.category);
+        document.getElementById('modalPrice').textContent = formatPrice(p.price);
+        document.getElementById('modalStockBadge').innerHTML = getBadgeHTML(status);
+        document.getElementById('modalSku').textContent = p.sku;
+        document.getElementById('modalDesc').textContent = p.description || 'Consulta disponibilidad y realizá tu pedido por WhatsApp.';
+
+        const btn = document.getElementById('modalWhatsappBtn');
+        const whatsappMsg = encodeURIComponent(`Hola, quisiera consultar sobre el producto: ${p.name} (${p.sku})`);
+        if (status === 'out') {
+            btn.className = btn.className.replace(/bg-\[#2563eb\]|hover:bg-\[#1d4ed8\]/g, '');
+            btn.classList.add('bg-surface-variant', 'text-on-surface-variant', 'cursor-not-allowed');
+            btn.innerHTML = 'Sin stock disponible';
+            btn.removeAttribute('href');
+        } else {
+            btn.classList.remove('bg-surface-variant', 'text-on-surface-variant', 'cursor-not-allowed');
+            btn.classList.add('bg-[#2563eb]', 'hover:bg-[#1d4ed8]', 'text-white');
+            btn.href = `https://wa.me/5491100000000?text=${whatsappMsg}`;
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Consultar por WhatsApp`;
+        }
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeProductModal = () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    };
+
+    searchInput.addEventListener('input', e => { currentSearch = e.target.value; renderGrid(); });
+    document.getElementById('mobileSearchInput').addEventListener('input', e => { currentSearch = e.target.value; searchInput.value = e.target.value; renderGrid(); });
+    sortSelect.addEventListener('change', e => { currentSort = e.target.value; renderGrid(); });
+
+    categoryChips.forEach(chip => {
+        chip.addEventListener('click', e => {
+            categoryChips.forEach(c => {
+                c.classList.remove('bg-primary-container', 'text-white', 'border-transparent');
+                c.classList.add('bg-surface', 'border-outline-variant', 'text-on-surface-variant');
+            });
+            e.target.classList.remove('bg-surface', 'border-outline-variant', 'text-on-surface-variant');
+            e.target.classList.add('bg-primary-container', 'text-white', 'border-transparent');
+            currentFilter = e.target.dataset.category;
+            renderGrid();
+        });
+    });
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        currentSearch = '';
+        currentSort = 'name_asc';
+        sortSelect.value = 'name_asc';
+        categoryChips[0].click();
+    });
+
+    [document.getElementById('closeModalBtn'), document.getElementById('closeModalDesktopBtn')]
+        .forEach(btn => btn && btn.addEventListener('click', closeProductModal));
+    modal.addEventListener('click', e => { if (e.target === modal) closeProductModal(); });
+
+    // Mobile search toggle
+    document.querySelector('button.md\\:hidden').addEventListener('click', () => {
+        document.getElementById('mobileSearchContainer').classList.toggle('hidden');
+    });
+
+    renderGrid();
+</script>
+</body></html>
